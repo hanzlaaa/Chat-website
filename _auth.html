@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block page %}auth{% endblock %}
+{% block content %}
+<div class="auth-wrap">
+  <section class="hero">
+    <h1>📡 FileDrop</h1>
+    <h2>Watch your data travel across the network</h2>
+    <p>A chat and file sharing site built for a Computer Networks project.</p>
+    <div class="flow">
+      <span>📱 Sender</span><i>→</i><span>💻 Server</span><i>→</i><span>📱 Receiver</span>
+    </div>
+    <ul>
+      <li>💬 Send text messages</li>
+      <li>📎 Share images, PDFs and documents</li>
+      <li>🔍 Capture every packet in Wireshark</li>
+    </ul>
+    <a class="hero-link" href="{{ url_for('about') }}">How this demo works →</a>
+  </section>
+  <section class="card">
+    {% for msg in get_flashed_messages() %}<p class="msg">{{ msg }}</p>{% endfor %}
+    {% block form %}{% endblock %}
+    <div class="disclaimer">
+      <b>Disclaimer</b>
+      <p>Do not enter real passwords or personal files. Everything you send is
+      readable on the network. Use only for classroom demonstration, with the
+      knowledge of everyone taking part.</p>
+    </div>
+  </section>
+</div>
+{% endblock %}

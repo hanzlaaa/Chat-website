@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}About the demo{% endblock %}
+{% block content %}
+<article class="about">
+  <h1>📡 How this demo works</h1>
+  <p>All data passes through one laptop acting as the server.</p>
+  <div class="flow dark">
+    <span>📱 Sender</span><i>→</i><span>💻 Server :{{ port }}</span><i>→</i><span>📱 Receiver</span>
+  </div>
+  <h3>Protocols used</h3>
+  <table>
+    <tr><th>Layer</th><th>Protocol</th></tr>
+    <tr><td>Application</td><td>HTTP</td></tr>
+    <tr><td>Transport</td><td>TCP, port {{ port }}</td></tr>
+    <tr><td>Network</td><td>IP</td></tr>
+    <tr><td>Link</td><td>Wi-Fi (802.11) / Ethernet</td></tr>
+  </table>
+  <h3>Wireshark filters</h3>
+  <table>
+    <tr><th>To see</th><th>Filter or action</th></tr>
+    <tr><td>All demo traffic</td><td><code>tcp.port == {{ port }}</code></td></tr>
+    <tr><td>Logins, messages, uploads</td><td><code>http.request.method == "POST"</code></td></tr>
+    <tr><td>Full conversation</td><td>Right-click → Follow → TCP Stream</td></tr>
+    <tr><td>Rebuild files</td><td>File → Export Objects → HTTP</td></tr>
+  </table>
+  <h3>What we learn</h3>
+  <p>HTTP sends data as plain text. HTTPS encrypts it, so a capture cannot read it.</p>
+  <div class="disclaimer"><b>Ethics:</b> Capture only your own demo traffic, or traffic
+  of people who have agreed. Intercepting other people's data without permission is wrong.</div>
+  <a class="back" href="{{ url_for('home') }}">← Back to FileDrop</a>
+</article>
+{% endblock %}

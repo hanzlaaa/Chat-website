@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Chats{% endblock %}
+{% block page %}chat{% endblock %}
+{% block content %}
+<div class="app" id="app">
+  <aside>
+    <header>
+      <div class="avatar">{{ my_name[0]|upper }}</div>
+      <div><b>{{ my_name }}</b><small>{{ me }}</small></div>
+      <a href="/dashboard" target="_blank" title="Dashboard">📊</a>
+      <a href="/qr" target="_blank" title="Join by QR">🔳</a>
+      <a href="{{ url_for('about') }}" title="About the demo">ℹ️</a>
+      <a href="{{ url_for('logout') }}">Logout</a>
+    </header>
+    <input id="search" placeholder="🔍 Search name or username">
+    <div id="contacts"></div>
+  </aside>
+  <main>
+    <div class="empty" id="empty">
+      <h2>📡 FileDrop</h2>
+      <p>Select a person to start chatting.</p>
+      <p class="note">{{ "Encrypted with TLS." if secure else "Not encrypted: your messages and files are visible on the network." }}</p>
+    </div>
+    <div class="conversation" id="conversation" hidden>
+      <header>
+        <button type="button" id="backBtn">←</button>
+        <div class="avatar" id="peerAvatar"></div>
+        <div><b id="peerName"></b><small id="peerUser"></small></div>
+        <span class="badge">{{ "🔒 HTTPS" if secure else "🔓 HTTP" }}</span>
+      </header>
+      <div id="messages"></div>
+      <div id="attached" hidden></div>
+      <div id="status" hidden><span></span> <progress max="1" value="0"></progress></div>
+      <form id="composer">
+        <label class="clip" title="Attach file">📎<input type="file" id="file" hidden></label>
+        <input id="text" placeholder="Type a message" autocomplete="off" maxlength="1000">
+        <button>➤</button>
+      </form>
+      <div class="foot">Demo only. Do not share private information.</div>
+    </div>
+  </main>
+</div>
+<script src="/static/sha256.js"></script>
+<script src="{{ url_for('static', filename='chat.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends "_auth.html" %}
+{% block title %}Register{% endblock %}
+{% block form %}
+<h3>Create account</h3>
+<form method="post">
+  <label>Your name</label>
+  <input name="name" placeholder="Your name" maxlength="30" required>
+  <label>Password</label>
+  <input name="password" type="password" placeholder="Dummy password only" required>
+  <button>Register</button>
+</form>
+<p class="hint">A random username like <b>user_1234</b> will be created for you.</p>
+<p class="switch">Already registered? <a href="{{ url_for('login') }}">Log in</a></p>
+{% endblock %}

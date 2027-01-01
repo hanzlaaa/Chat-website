@@ -1,0 +1,13 @@
+{% extends "_auth.html" %}
+{% block title %}Login{% endblock %}
+{% block form %}
+<h3>Welcome back</h3>
+<form method="post" action="{{ url_for('login') }}">
+  <label>Username</label>
+  <input name="username" placeholder="user_1234" value="{{ request.args.get('u', '') }}" required>
+  <label>Password</label>
+  <input name="password" type="password" placeholder="Dummy password" required>
+  <button>Log in</button>
+</form>
+<p class="switch">New here? <a href="{{ url_for('register') }}">Create account</a></p>
+{% endblock %}

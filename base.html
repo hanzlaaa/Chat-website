@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}FileDrop{% endblock %} | Network Traffic Demo</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="{% block page %}{% endblock %}">
+  <div class="warn">{% if secure %}🔒 <b>HTTPS mode:</b> traffic is encrypted.{% else %}⚠️ <b>Educational demo:</b> HTTP mode, not encrypted. Messages, files and passwords can be seen in Wireshark.{% endif %}</div>
+  {% block content %}{% endblock %}
+</body>
+</html>

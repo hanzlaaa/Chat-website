@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% block title %}Live monitor{% endblock %}
+{% block content %}<article class="about" style="max-width:1000px"><h1>Live server monitor (port {{ port }})</h1>
+<p id="clients"></p><div style="overflow-x:auto"><table id="log"></table></div></article>
+<script>
+const cols = ["time","ip","port","user","request","status","in","out","ms"];
+async function load() {
+  const rows = await (await fetch("/api/monitor")).json();
+  document.getElementById("clients").textContent = "Recent client IPs: " + [...new Set(rows.map(r => r.ip))].join(", ");
+  const table = document.getElementById("log");
+  table.replaceChildren();
+  [null, ...rows].forEach(r => {
+    const tr = table.insertRow();
+    cols.forEach(c => tr.insertCell().textContent = r ? r[c] : c.toUpperCase());
+  });
+}
+load(); setInterval(load, 2000);
+</script>{% endblock %}

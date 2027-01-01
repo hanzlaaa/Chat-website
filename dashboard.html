@@ -1,0 +1,23 @@
+{% extends "base.html" %}{% block title %}Dashboard{% endblock %}
+{% block content %}<article class="about"><h1>Performance dashboard</h1>
+<p id="stats">Measuring…</p><canvas id="graph" width="600" height="200" style="max-width:100%;border:1px solid #888"></canvas>
+<h3>File transfers from this device</h3><table id="list"></table></article>
+<script>
+const times = []; let sent = 0, failed = 0;
+async function ping() {
+  const start = performance.now(); sent++;
+  try { if (!(await fetch("/api/ping", {cache: "no-store"})).ok) throw 0;
+        times.push(performance.now() - start); if (times.length > 60) times.shift(); }
+  catch { failed++; }
+  const ctx = document.getElementById("graph").getContext("2d"), max = Math.max(10, ...times);
+  ctx.clearRect(0, 0, 600, 200); ctx.beginPath(); ctx.strokeStyle = "#888"; ctx.lineWidth = 2;
+  times.forEach((t, i) => ctx.lineTo(i * 10, 190 - t / max * 170)); ctx.stroke();
+  if (times.length) document.getElementById("stats").textContent =
+    `Delay now ${times.at(-1).toFixed(0)} ms | min ${Math.min(...times).toFixed(0)} | average ${(times.reduce((a,b)=>a+b)/times.length).toFixed(0)} | max ${Math.max(...times).toFixed(0)} | failed requests ${failed}/${sent}`;
+  const table = document.getElementById("list"); table.replaceChildren();
+  const rows = JSON.parse(localStorage.getItem("transfers") || "[]").map(x =>
+    [x.kind, x.name, (x.size/1e6).toFixed(2) + " MB", x.seconds.toFixed(2) + " s", (x.size*8/1e6/x.seconds).toFixed(2) + " Mbit/s"]);
+  [["Type","File","Size","Time","Speed"], ...rows].forEach(r => { const tr = table.insertRow(); r.forEach(v => tr.insertCell().textContent = v); });
+}
+ping(); setInterval(ping, 1000);
+</script>{% endblock %}
